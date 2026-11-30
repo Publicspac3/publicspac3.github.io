@@ -1,0 +1,221 @@
+{{- with site.Params.homeInfoParams }}
+<article class="first-entry home-info">
+    <header class="entry-header">
+        <div class="greeting-container" id="home-info-container" role="button" tabindex="0" aria-label="Greeting in various languages. Click to show another.">
+            <h1 class="h-scroll-wrapper" id="home-info-wrapper">
+                <span class="h-scroll-track" id="home-info-track">
+                    <span class="h-scroll-item">{{ .Title | markdownify }}</span>
+                </span>
+            </h1>
+            <span class="lang-tooltip" id="home-info-tooltip"></span>
+        </div>
+    </header>
+    <div class="entry-content">
+        {{ .Content | markdownify }}
+    </div>
+    <footer class="entry-footer">
+        {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+    </footer>
+</article>
+
+<style>
+  .greeting-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .h-scroll-wrapper {
+    width: 100%;
+    overflow: hidden;
+    display: block;
+    margin: 0;
+    /* Soft fade on the right edge at rest so long words never hard-clip */
+    -webkit-mask-image: linear-gradient(to right, black 0%, black 85%, transparent 100%);
+    mask-image: linear-gradient(to right, black 0%, black 85%, transparent 100%);
+  }
+
+  /* Fade both left and right edges smoothly while words are actively scrolling */
+  .h-scroll-wrapper.is-scrolling {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 85%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 12%, black 85%, transparent 100%);
+  }
+
+  .h-scroll-track {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    will-change: transform;
+  }
+
+  .h-scroll-item {
+    flex: 0 0 100%;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Always-visible subtle pill badge locked below the greeting */
+  .lang-tooltip {
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--secondary);
+    background: var(--code-bg, var(--entry));
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .lang-tooltip.ready {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .greeting-container:hover .lang-tooltip.ready {
+    border-color: var(--primary);
+  }
+</style>
+
+<script>
+  (function() {
+    const greetings = [
+      // Western & Central Europe
+      { text: "Hello", lang: "English" },
+      { text: "Hola", lang: "Spanish" },
+      { text: "Bonjour", lang: "French" },
+      { text: "Hallo", lang: "German / Dutch" },
+      { text: "Ciao", lang: "Italian" },
+      { text: "Olá", lang: "Portuguese" },
+      { text: "Salut", lang: "Romanian" },
+      { text: "Cześć", lang: "Polish" },
+      { text: "Ahoj", lang: "Czech / Slovak" },
+      { text: "Szia", lang: "Hungarian" },
+      { text: "Živjo", lang: "Slovenian" },
+      { text: "Bok", lang: "Croatian" },
+      { text: "Ćao", lang: "Bosnian / Serbian" },
+      { text: "Përshëndetje", lang: "Albanian" },
+
+      // Northern Europe & Baltic
+      { text: "Hej", lang: "Swedish / Danish" },
+      { text: "Hei", lang: "Norwegian / Finnish" },
+      { text: "Halló", lang: "Icelandic" },
+      { text: "Tere", lang: "Estonian" },
+      { text: "Sveiki", lang: "Latvian" },
+      { text: "Labas", lang: "Lithuanian" },
+
+      // Celtic, Regional & Mediterranean
+      { text: "Dia duit", lang: "Irish" },
+      { text: "Shwmae", lang: "Welsh" },
+      { text: "Kaixo", lang: "Basque" },
+      { text: "Bon dia", lang: "Catalan" },
+      { text: "Bongu", lang: "Maltese" },
+      { text: "Γεια σας", lang: "Greek" },
+      { text: "Merhaba", lang: "Turkish" },
+
+      // Eastern Europe & Caucasus
+      { text: "Привет", lang: "Russian" },
+      { text: "Вітаю", lang: "Ukrainian" },
+      { text: "Прывітанне", lang: "Belarusian" },
+      { text: "Здраво", lang: "Serbian / Macedonian" },
+      { text: "Здравейте", lang: "Bulgarian" },
+      { text: "გამარჯობა", lang: "Georgian" },
+
+      // Asia, Middle East, Africa & Pacific
+      { text: "こんにちは", lang: "Japanese" },
+      { text: "안녕하세요", lang: "Korean" },
+      { text: "你好", lang: "Mandarin Chinese" },
+      { text: "مرحبا", lang: "Arabic" },
+      { text: "سلام", lang: "Persian" },
+      { text: "שלום", lang: "Hebrew" },
+      { text: "नमस्ते", lang: "Hindi" },
+      { text: "নমস্কার", lang: "Bengali" },
+      { text: "வணக்கம்", lang: "Tamil" },
+      { text: "สวัสดี", lang: "Thai" },
+      { text: "Xin chào", lang: "Vietnamese" },
+      { text: "Halo", lang: "Indonesian" },
+      { text: "Kamusta", lang: "Tagalog" },
+      { text: "Jambo", lang: "Swahili" },
+      { text: "Aloha", lang: "Hawaiian" },
+
+      // Other
+      { text: "heyyy :3", lang: "English" },
+      { text: "omg hiii", lang: "English" },
+      { text: "wassup!", lang: "English" }
+    ];
+
+    const container = document.getElementById("home-info-container");
+    const wrapper = document.getElementById("home-info-wrapper");
+    const track = document.getElementById("home-info-track");
+    const tooltip = document.getElementById("home-info-tooltip");
+    if (!container || !wrapper || !track || !tooltip || greetings.length === 0) return;
+
+    let currentGreeting = null;
+    let isSpinning = false;
+    const slideCount = 6;
+
+    function spin(startFromCurrent) {
+      if (isSpinning) return;
+      isSpinning = true;
+
+      tooltip.classList.remove("ready");
+      wrapper.classList.add("is-scrolling");
+
+      const sequence = [];
+      for (let i = 0; i <= slideCount; i++) {
+        if (i === 0 && startFromCurrent && currentGreeting) {
+          sequence.push(currentGreeting);
+        } else {
+          let pick;
+          do {
+            pick = greetings[Math.floor(Math.random() * greetings.length)];
+          } while (i === slideCount && currentGreeting && pick.text === currentGreeting.text);
+          sequence.push(pick);
+        }
+      }
+
+      const winner = sequence[sequence.length - 1];
+      currentGreeting = winner;
+
+      track.style.transition = "none";
+      track.style.transform = "translateX(0%)";
+      track.innerHTML = sequence
+        .map(item => `<span class="h-scroll-item">${item.text}</span>`)
+        .join("");
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          track.style.transition = "transform 2.4s cubic-bezier(0.16, 1, 0.3, 1)";
+          track.style.transform = `translateX(-${slideCount * 100}%)`;
+        });
+      });
+
+      setTimeout(() => {
+        wrapper.classList.remove("is-scrolling");
+        tooltip.textContent = `${winner.lang} · click to reroll`;
+        tooltip.classList.add("ready");
+        isSpinning = false;
+      }, 2400);
+    }
+
+    spin(false);
+
+    container.addEventListener("click", () => spin(true));
+    container.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        spin(true);
+      }
+    });
+  })();
+</script>
+{{- end -}}

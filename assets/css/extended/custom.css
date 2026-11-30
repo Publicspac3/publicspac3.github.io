@@ -1,0 +1,41 @@
+.post-entry {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.post-entry .entry-cover {
+  flex: 0 0 200px;
+  order: -1;
+  margin-bottom: 0;
+}
+
+.post-entry .entry-cover img {
+  width: 70%;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.post-entry > :not(.entry-cover) {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .post-entry {
+    flex-direction: column;
+  }
+
+  .post-entry .entry-cover {
+    flex: none;
+    width: 100%;
+  }
+}
+
+.post-single .entry-cover img {
+    max-width: 20%;
+    height: auto;
+    margin: 0 auto;
+}

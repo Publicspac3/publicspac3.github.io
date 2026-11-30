@@ -1,0 +1,50 @@
+baseURL: "https://Publicspace.cool/"
+title: Publicspace.cool
+theme: PaperMod
+
+minify:
+  disableXML: true
+  minifyOutput: true
+
+params:
+  title: Publicspace
+  description: "Publicspace.cool"
+  keywords: [Blog, Portfolio, PaperMod]
+  author: Publicspace
+  images: ["img/gangnamstyle.png"]
+  DateFormat: "January 2, 2006"
+  defaultTheme: auto
+
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+
+  profileMode:
+    enabled: false
+
+  assets:
+    #Todo: icons! place them in static/img
+    disableFingerprinting: true
+    favicon: "<link / abs url>"
+    favicon16x16: "<link / abs url>"
+    favicon32x32: "<link / abs url>"
+
+  label:
+    text: "Publicspace.cool"
+    #replace with something real
+    #icon: img/careful.png
+    iconHeight: 35
+
+  homeInfoParams:
+    Title: "Hi there \U0001F44B"
+    Content: im publicspace and i like to do lots of stuff. i like to do IT stuff primarily, but i have experience with almost every aspect of technology including programming, reverse engineering, modding, and even some hardware shenanigans. some hobbies i have outside of that are gaming, learning languages, geography, and guitar (including building them!). i love finding creative and new solutions to problems, they're like puzzles to me. and oh yeah, i like cats too :3
+
+  socialIcons:
+    - name: github
+      url: "https://github.com/Publicspac3"
+
+menu:
+  main:
+    - identifier: projects
+      name: My Projects
+      url: /projects/
+      weight: 10
