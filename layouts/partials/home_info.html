@@ -1,3 +1,4 @@
+
 {{- with site.Params.homeInfoParams }}
 <article class="first-entry home-info">
     <header class="entry-header">
@@ -34,12 +35,10 @@
     overflow: hidden;
     display: block;
     margin: 0;
-    /* Soft fade on the right edge at rest so long words never hard-clip */
     -webkit-mask-image: linear-gradient(to right, black 0%, black 85%, transparent 100%);
     mask-image: linear-gradient(to right, black 0%, black 85%, transparent 100%);
   }
 
-  /* Fade both left and right edges smoothly while words are actively scrolling */
   .h-scroll-wrapper.is-scrolling {
     -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 85%, transparent 100%);
     mask-image: linear-gradient(to right, transparent 0%, black 12%, black 85%, transparent 100%);
@@ -60,7 +59,6 @@
     text-overflow: ellipsis;
   }
 
-  /* Always-visible subtle pill badge locked below the greeting */
   .lang-tooltip {
     padding: 3px 10px;
     font-size: 0.78rem;
@@ -157,11 +155,27 @@
     const wrapper = document.getElementById("home-info-wrapper");
     const track = document.getElementById("home-info-track");
     const tooltip = document.getElementById("home-info-tooltip");
+
     if (!container || !wrapper || !track || !tooltip || greetings.length === 0) return;
 
     let currentGreeting = null;
     let isSpinning = false;
     const slideCount = 6;
+
+    // Secret greetings: each has a 1 in 1000 chance.
+    function getRandomGreeting() {
+      const roll = Math.random();
+
+      if (roll < 0.001) {
+        return { text: "watashi whats up!", lang: "English / Japanese" };
+      }
+
+      if (roll < 0.002) {
+        return { text: "konnichiwhatsup!", lang: "English / Japanese" };
+      }
+
+      return greetings[Math.floor(Math.random() * greetings.length)];
+    }
 
     function spin(startFromCurrent) {
       if (isSpinning) return;
@@ -171,14 +185,21 @@
       wrapper.classList.add("is-scrolling");
 
       const sequence = [];
+
       for (let i = 0; i <= slideCount; i++) {
         if (i === 0 && startFromCurrent && currentGreeting) {
           sequence.push(currentGreeting);
         } else {
           let pick;
+
           do {
-            pick = greetings[Math.floor(Math.random() * greetings.length)];
-          } while (i === slideCount && currentGreeting && pick.text === currentGreeting.text);
+            pick = getRandomGreeting();
+          } while (
+            i === slideCount &&
+            currentGreeting &&
+            pick.text === currentGreeting.text
+          );
+
           sequence.push(pick);
         }
       }
@@ -188,6 +209,7 @@
 
       track.style.transition = "none";
       track.style.transform = "translateX(0%)";
+
       track.innerHTML = sequence
         .map(item => `<span class="h-scroll-item">${item.text}</span>`)
         .join("");
@@ -210,6 +232,7 @@
     spin(false);
 
     container.addEventListener("click", () => spin(true));
+
     container.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
