@@ -1,7 +1,0 @@
-Legacy files that are here so old links do not break
-
-asmr
-baby
-cat.jpg
-dog.jpg
-randomcat
