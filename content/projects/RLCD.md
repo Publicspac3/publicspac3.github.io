@@ -1,7 +1,6 @@
 ---
 date: '2024-11-19T01:09:17-07:00'
 draft: false
-author: Publicspace
 title: 'Rocket League Custom Designs'
 cover:
     image: img/rlcd/rlcd_cover.png

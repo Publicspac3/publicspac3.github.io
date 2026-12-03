@@ -1,7 +1,6 @@
 ---
 date: '2026-11-19T01:09:17-07:00'
 draft: false
-author: Publicspace
 title: 'Other'
 ---
 

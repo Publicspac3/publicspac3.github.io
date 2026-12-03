@@ -10,7 +10,7 @@ params:
   title: Publicspace
   description: "Publicspace.cool"
   keywords: [Blog, Portfolio, PaperMod]
-  author: Publicspace
+  #author: Publicspace
   images: ["img/gangnamstyle.png"]
   DateFormat: "January 2, 2006"
   defaultTheme: auto
@@ -48,3 +48,8 @@ menu:
       name: My Projects
       url: /projects/
       weight: 10
+
+    - identifier: socials
+      name: Socials
+      url: /socials/
+      weight: 20
