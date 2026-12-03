@@ -1,3 +1,4 @@
+/* Resize the post image on home page*/
 .post-entry {
   display: flex;
   flex-direction: row;
@@ -39,3 +40,14 @@
     height: auto;
     margin: 0 auto;
 }
+
+/* Move dark/light theme toggle to right */
+#menu {
+    margin-inline-start: auto;
+}
+
+#theme-toggle {
+    margin-inline-start: var(--gap);
+    align-self: center;
+}
+
