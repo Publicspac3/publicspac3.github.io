@@ -41,13 +41,12 @@
     margin: 0 auto;
 }
 
-/* Move dark/light theme toggle to right */
-#menu {
-    margin-inline-start: auto;
+#menu .theme-toggle-item {
+    display: flex;
+    align-items: center;
+    margin-left: 10px;
 }
 
-#theme-toggle {
-    margin-inline-start: var(--gap);
-    align-self: auto;
+#menu .theme-toggle {
+    margin: 0;
 }
-
