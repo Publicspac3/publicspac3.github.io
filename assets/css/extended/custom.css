@@ -48,6 +48,6 @@
 
 #theme-toggle {
     margin-inline-start: var(--gap);
-    align-self: center;
+    align-self: auto;
 }
 
