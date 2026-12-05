@@ -64,9 +64,3 @@
 .home-info .entry-content {
   font-size: 1.15rem;
 }
-
-
-/*TEMP FOR TESTING*/
-body {
-    outline: 5px solid red !important;
-}
