@@ -41,6 +41,15 @@
     margin: 0 auto;
 }
 
+/*Right now this breaks the header at the top (ie Publicspace.cool) so it doesn't move along with it. Needs fixing..
+/*Adjust collumn width size to 1140 standard
+
+:root {
+  --main-width: 1140px;
+}
+*/
+
+/* Move dark/light toggle to right */
 #menu .theme-toggle-item {
     display: flex;
     align-items: center;
@@ -51,6 +60,7 @@
     margin: 0;
 }
 
+/*Increase size of paragraph text on home page*/
 .home-info .entry-content {
   font-size: 1.15rem;
 }
