@@ -36,7 +36,12 @@ params:
 
   homeInfoParams:
     Title: "Hi there \U0001F44B"
-    Content: im publicspace and i like to do lots of stuff. i like to do IT stuff primarily, but i have experience with almost every aspect of technology including programming, reverse engineering, modding, and even some hardware shenanigans. some hobbies i have outside of that are gaming, learning languages, geography, and guitar (including building them!). i love finding creative and new solutions to problems, they're like puzzles to me. and oh yeah, i like cats too :3
+    Content: |
+        im publicspace and i like to do IT stuff primarily, but i have experience with almost every aspect of technology including programming, reverse engineering, modding, and even some hardware shenanigans.
+
+        some hobbies i have outside of that are gaming, learning languages, geography, and guitar (including building them!). i love finding creative and new solutions to problems, they're like puzzles to me.
+
+        and oh yeah, i like cats too :3
 
   socialIcons:
     - name: github
