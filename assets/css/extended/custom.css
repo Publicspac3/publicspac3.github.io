@@ -50,3 +50,7 @@
 #menu .theme-toggle {
     margin: 0;
 }
+
+.home-info .entry-content {
+  font-size: 1.15rem;
+}
