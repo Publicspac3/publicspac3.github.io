@@ -10,7 +10,7 @@ I have written several plugins for Bakkesmod, which is a modding platform in the
 
 I've also done some private mods including one that auto uploads your player inventory to a spreadsheet hosted elsewhere. 
 
-I mostly dabbled in things related to the main menu and player inventory of the game, which the base was later on used for my other project RLCD. You can check most of them out on my [GitHub](https://github.com/Publicspac3). 
+I mostly dabbled in things related to the main menu and player inventory of the game, which the base was later on used for my other project RLCD. You can check most of them out on my {{< newtab href="https://github.com/Publicspac3" text="GitHub" >}}.
 
 {{< youtube id="UW2oGSw7Bvw" autoplay="true" >}}
 
