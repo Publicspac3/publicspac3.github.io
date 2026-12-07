@@ -41,13 +41,26 @@
     margin: 0 auto;
 }
 
-/*Right now this breaks the header at the top (ie Publicspace.cool) so it doesn't move along with it. Needs fixing..
-/*Adjust collumn width size to 1140 standard
-
-:root {
-  --main-width: 1140px;
+/*Adjust collumn width size to 1140 standard*/
+.list .main {
+  max-width: calc(1140px + var(--gap) * 2);
 }
-*/
+
+.first-entry.home-info {
+  width: 100%;
+  max-width: 100%;
+  margin: var(--gap) 0;
+}
+
+.first-entry.home-info .entry-content {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/*Make sure the top secion w/ Publicspace.cool doesn't get moved too prob a better way to do this.*/
+:root {
+  --nav-width: 1140px;
+}
 
 /* Move dark/light toggle to right */
 #menu .theme-toggle-item {
