@@ -35,7 +35,7 @@ params:
     iconHeight: 35
 
   homeInfoParams:
-    Title: "Hi there \U0001F44B"
+    Title: "Hello"
     Content: |
         im publicspace and i like to do IT stuff. 
         
@@ -44,6 +44,10 @@ params:
         some hobbies i have outside of that are gaming, learning languages, geography, and guitar (including building them!). i love finding creative and new solutions to problems, they're like puzzles to me.
 
         and oh yeah, i like cats too :3
+
+        ![github-graph-light](https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Publicspac3&theme=minimal&bg_color=f5f5f5&area=true&hide_border=true)
+        
+        ![github-graph-dark](https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Publicspac3&theme=nord&bg_color=1d1e20&area=true&hide_border=true)
 
   socialIcons:
     - name: github

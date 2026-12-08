@@ -77,3 +77,26 @@
 .home-info .entry-content {
   font-size: 1.15rem;
 }
+
+/*light dark toggle graphs */
+.entry-content p:has(> img[alt="github-graph-dark"]) {
+    display: none;
+}
+
+:root[data-theme="dark"] .entry-content p:has(> img[alt="github-graph-light"]) {
+    display: none;
+}
+
+:root[data-theme="dark"] .entry-content p:has(> img[alt="github-graph-dark"]) {
+    display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="auto"] .entry-content p:has(> img[alt="github-graph-light"]) {
+        display: none;
+    }
+
+    :root[data-theme="auto"] .entry-content p:has(> img[alt="github-graph-dark"]) {
+        display: block;
+    }
+}
